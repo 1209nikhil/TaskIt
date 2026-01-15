@@ -71,6 +71,30 @@ This project uses strict Realtime Database rules to ensure data privacy. Users c
 }
 ```
 
+## 📁 Project Structure
+
+```
+TaskIt/
+├── assets/
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── glass-navbar.css
+│   │   └── dashboard-interactive.css
+│   ├── js/
+│   │   ├── app.js          # Main application logic
+│   │   ├── auth.js         # Firebase authentication
+│   │   ├── database.js     # Realtime Database CRUD
+│   │   ├── firebase.js     # Firebase initialization
+│   │   └── config.js       # Your credentials (git-ignored)
+│   └── images/
+├── index.html
+├── login.html
+├── register.html
+├── dashboard.html
+├── database.rules.json
+└── README.md
+```
+
 ## 📄 License
 
-MIT License - feel free to use this project for learning or personal use.
+MIT License - feel free to use this project for your own purposes.
