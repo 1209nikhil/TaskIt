@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TaskIt</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <!-- Left Side - Form -->
+        <div class="auth-sidebar">
+            <a href="index.html" class="auth-logo">
+                <i class="fa-solid fa-layer-group"></i> <span class="brand-name">TaskIt</span>
+            </a>
+
+            <div class="auth-header">
+                <h1 class="auth-title">Welcome back</h1>
+                <p class="auth-subtitle">Please enter your details to sign in.</p>
+            </div>
+
+            <!-- Toggle Switch -->
+            <div class="auth-toggle">
+                <button class="toggle-btn active" id="login-toggle" onclick="switchTab('login')">Sign In</button>
+                <button class="toggle-btn" id="signup-toggle" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <input type="email" class="form-field" placeholder=" " required id="login-email">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <label class="form-label"
+                        style="position:absolute; left: 3rem; top:1rem; pointer-events:none; transition:0.2s; color:var(--text-muted);">Email
+                        Address</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" class="form-field" placeholder=" " required id="login-password">
+                    <i class="fa-solid fa-key input-icon"></i>
+                    <label class="form-label"
+                        style="position:absolute; left: 3rem; top:1rem; pointer-events:none; transition:0.2s; color:var(--text-muted);">Password</label>
+                </div>
+
+                <div class="checkbox-wrapper">
+                    <label class="remember-me">
+                        <input type="checkbox" hidden>
+                        <div class="custom-checkbox">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <span>Remember me for 30 days</span>
+                    </label>
+                    <a href="#" class="forgot-password" onclick="openForgotPassword(event)">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Sign In <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <div class="social-divider">
+                    <span>Or continue with</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="social-btn" onclick="handleGoogleLogin()">
+                        <img src="assets/images/google logo.svg" alt="Google" class="social-icon"> Google
+                    </button>
+                    <button type="button" class="social-btn" onclick="handleGithubLogin()">
+                        <img src="assets/images/github logo.svg" alt="GitHub" class="social-icon"> GitHub
+                    </button>
+                </div>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="auth-form" onsubmit="handleSignup(event)">
+                <div class="input-group">
+                    <input type="text" class="form-field" placeholder=" " required id="signup-name">
+                    <i class="fa-solid fa-user input-icon"></i>
+                    <label class="form-label"
+                        style="position:absolute; left: 3rem; top:1rem; pointer-events:none; transition:0.2s; color:var(--text-muted);">Full
+                        Name</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" class="form-field" placeholder=" " required id="signup-email">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <label class="form-label"
+                        style="position:absolute; left: 3rem; top:1rem; pointer-events:none; transition:0.2s; color:var(--text-muted);">Email
+                        Address</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" class="form-field" placeholder=" " required id="signup-password">
+                    <i class="fa-solid fa-key input-icon"></i>
+                    <label class="form-label"
+                        style="position:absolute; left: 3rem; top:1rem; pointer-events:none; transition:0.2s; color:var(--text-muted);">Password</label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Create Account <i class="fa-solid fa-user-plus"></i>
+                </button>
+
+                <div class="social-divider">
+                    <span>Or join with</span>
+                </div>
+
+                <div class="social-login">
+                    <button type="button" class="social-btn" onclick="handleGoogleLogin()">
+                        <img src="assets/images/google logo.svg" alt="Google" class="social-icon"> Google
+                    </button>
+                    <button type="button" class="social-btn" onclick="handleGithubLogin()">
+                        <img src="assets/images/github logo.svg" alt="GitHub" class="social-icon"> GitHub
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Right Side - Showcase (Static Layout) -->
+        <div class="auth-showcase">
+            <div class="showcase-static">
+                <img src="assets/images/Login%26Signup.png" alt="TaskIt Preview" class="showcase-image-static">
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal-overlay" id="forgot-password-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeForgotPassword()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-header">
+                <i class="fa-solid fa-lock modal-icon"></i>
+                <h2>Forgot Password?</h2>
+                <p>Enter your email address and we'll send you a link to reset your password.</p>
+            </div>
+            <form class="modal-form" onsubmit="handleForgotPassword(event)">
+                <div class="input-group">
+                    <input type="email" class="form-field" placeholder=" " required id="forgot-email">
+                    <i class="fa-solid fa-envelope input-icon"></i>
+                    <label class="form-label">Email Address</label>
+                </div>
+                <button type="submit" class="btn-submit">
+                    Send Reset Link <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+            <a href="#" class="back-to-login" onclick="closeForgotPassword()">Back to Login</a>
+        </div>
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js", 
+                "firebase/auth": "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js",
+                "firebase/database": "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"
+            }
+        }
+    </script>
+    <script type="module" src="assets/js/auth.js"></script>
+    <script>
+        // Forgot Password Modal Functions
+        function openForgotPassword(e) {
+            e.preventDefault();
+            document.getElementById('forgot-password-modal').classList.add('active');
+        }
+
+        function closeForgotPassword() {
+            document.getElementById('forgot-password-modal').classList.remove('active');
+        }
+
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgot-email').value;
+            if (email) {
+                const btn = e.target.querySelector('button[type="submit"]');
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
+                btn.disabled = true;
+
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Email Sent!';
+                    btn.style.background = 'linear-gradient(135deg, #10B981 0%, #059669 100%)';
+                    setTimeout(() => {
+                        closeForgotPassword();
+                        // Reset button
+                        btn.innerHTML = 'Send Reset Link <i class="fa-solid fa-paper-plane"></i>';
+                        btn.style.background = '';
+                        btn.disabled = false;
+                        document.getElementById('forgot-email').value = '';
+                    }, 1500);
+                }, 2000);
+            }
+        }
+
+        // Close modal on overlay click
+        document.getElementById('forgot-password-modal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeForgotPassword();
+            }
+        });
+    </script>
+</body>
+
+</html>
